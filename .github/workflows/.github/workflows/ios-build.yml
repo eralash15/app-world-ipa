@@ -1,0 +1,36 @@
+name: OurWorld iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build iOS archive
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project OurWorld.xcodeproj \
+            -scheme OurWorld \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath "$RUNNER_TEMP/OurWorld.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO archive
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: OurWorld-iOS
+          path: ${{ runner.temp }}/OurWorld.xcarchive
