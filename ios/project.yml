@@ -1,0 +1,40 @@
+name: OurWorld
+aoptions:
+  bundleIdPrefix: app.ourworld
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  OurWorld:
+    type: application
+    platform: iOS
+    sources:
+      - path: OurWorldApp
+      - path: OurWorld/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ourworld.mobile
+        INFOPLIST_KEY_CFBundleDisplayName: OurWorld
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: OurWorldWidget
+  OurWorldWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: OurWorldWidget
+      - path: OurWorld/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ourworld.mobile.widget
+        INFOPLIST_KEY_CFBundleDisplayName: OurWorld Widget
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_STYLE: Automatic
